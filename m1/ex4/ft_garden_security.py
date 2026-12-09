@@ -9,7 +9,8 @@ class Plant:
         height_valide = self.set_height(height)
         age_valide = self.set_age(age)
         if height_valide and age_valide:
-            print(f"Plant created: {self._name}: {self._height}cm, {self._age} days old")
+            print(f"Plant created: {self._name}: {self._height}cm, "
+                  f"{self._age} days old")
 
     def update_age(self, age: int) -> None:
         if self.set_age(age):
@@ -19,16 +20,14 @@ class Plant:
         if self.set_height(height):
             print(f"Height updated: {height}cm")
 
-
     def set_age(self, age: int) -> bool:
         if age < 0:
             print(f"{self._name}: Error, age can't be negative")
             print("Age update rejected")
             return False
-        
+
         self._age = age
         return True
-            
 
     def set_height(self, height: float) -> bool:
         if height < 0:
@@ -38,7 +37,7 @@ class Plant:
 
         self._height = float(height)
         return True
-            
+
     def get_age(self) -> int:
         return self._age
 
@@ -46,7 +45,8 @@ class Plant:
         return self._height
 
     def info(self) -> None:
-        print(f"Current state: {self._name}: {self._height}cm, {self._age} days old")
+        print(f"Current state: {self._name}: {self._height}cm, "
+              f"{self._age} days old")
 
 
 def ft_garden_security() -> None:
@@ -61,6 +61,7 @@ def ft_garden_security() -> None:
     rose.update_age(-1)
     print()
     rose.info()
+
 
 if __name__ == "__main__":
     ft_garden_security()
